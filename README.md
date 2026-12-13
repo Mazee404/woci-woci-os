@@ -3,6 +3,21 @@
 WOCI/WOCI OS is a firmware for an ESP32-S3 watch-style device using ESP-IDF and LVGL.
 WOCI/WOCI is a privacy-first OS for the ESP32-S3 Elecrow CrowPanel 2.01-inch watch display.
 
+## Technology and implementation
+
+The OS is primarily written in **C**. The firmware uses:
+
+- **ESP-IDF** for ESP32-S3 startup, NVS, networking, Wi-Fi, HTTP, Bluetooth HID, timers, peripherals, and flash partitioning
+- **FreeRTOS** for tasks and the firmware event loop
+- **LVGL** for the display, touch UI, widgets, fonts, menus, timers, and animations
+- **CMake** for ESP-IDF project configuration and component compilation
+- **JavaScript (ES modules)** for the optional repository overview Canvas extension in `.github/extensions/repository-overview`
+- **Shell scripts** for the local ESP-IDF environment setup
+
+The application source is organized under `main/` as C and header modules for board hardware, display, touch, input, settings, networking, weather, RTC, Bluetooth HID, the OS shell, and individual apps.
+
+The project is created for the **ESP32-S3R8 Elecrow CrowPanel 2.01-inch HMI** (240x296 GC9309 IPS display). The project version is `0.1`, and it targets ESP-IDF 5.5 with a 16 MB flash layout.
+
 ## Hardware
 
 - ESP32-S3R8
