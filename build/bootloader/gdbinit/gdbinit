@@ -1,0 +1,2 @@
+source /home/maze404/woci-woci-os/build/bootloader/gdbinit/symbols
+source /home/maze404/woci-woci-os/build/bootloader/gdbinit/connect

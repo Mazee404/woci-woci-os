@@ -1,0 +1,13 @@
+# Target labels
+ bootloader
+# Source files and their labels
+/home/maze404/woci-woci-os/build/CMakeFiles/bootloader
+/home/maze404/woci-woci-os/build/CMakeFiles/bootloader.rule
+/home/maze404/woci-woci-os/build/CMakeFiles/bootloader-complete.rule
+/home/maze404/woci-woci-os/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule
+/home/maze404/woci-woci-os/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule
+/home/maze404/woci-woci-os/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule
+/home/maze404/woci-woci-os/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule
+/home/maze404/woci-woci-os/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule
+/home/maze404/woci-woci-os/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule
+/home/maze404/woci-woci-os/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule

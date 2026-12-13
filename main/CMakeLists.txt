@@ -1,0 +1,42 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "board.c"
+        "display.c"
+        "input.c"
+        "touch.c"
+        "haptic.c"
+        "audio.c"
+        "ui.c"
+        "os.c"
+        "settings.c"
+        "rtc.c"
+        "net.c"
+        "weather.c"
+        "ble_hid.c"
+        "app_home.c"
+        "app_clock.c"
+        "app_music.c"
+        "app_camera.c"
+        "app_weather.c"
+        "app_settings.c"
+        "app_wifi.c"
+    INCLUDE_DIRS "."
+    REQUIRES
+        driver
+        esp_timer
+        nvs_flash
+        esp_wifi
+        esp_netif
+        esp_event
+        esp_adc
+        esp_psram
+        esp_lcd
+        lwip
+        esp_http_client
+        esp-tls
+        json
+        bt
+        esp_hid
+        mbedtls
+)

@@ -1,0 +1,109 @@
+Command: ninja flash
+[1/5] cd /home/maze404/woci-woci-os/build/esp-idf/esptool_py && /home/maze404/.espressif/python_env/idf5.5_py3.12_env/bin/python /home/maze404/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/maze404/woci-woci-os/build/partition_table/partition-table.bin /home/maze404/woci-woci-os/build/woci-woci-os.bin
+woci-woci-os.bin binary size 0x1a8b30 bytes. Smallest app partition is 0x800000 bytes. 0x6574d0 bytes (79%) free.
+[2/5] Performing build step for 'bootloader'
+[1/1] cd /home/maze404/woci-woci-os/build/bootloader/esp-idf/esptool_py && /home/maze404/.espressif/python_env/idf5.5_py3.12_env/bin/python /home/maze404/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /home/maze404/woci-woci-os/build/bootloader/bootloader.bin
+Bootloader binary size 0x5240 bytes. 0x2dc0 bytes (36%) free.
+[3/5] No install step for 'bootloader'
+[4/5] Completed 'bootloader'
+[4/5] cd /home/maze404/esp/esp-idf/components/esptool_py && /home/maze404/.espressif/tools/cmake/3.30.2/bin/cmake -D IDF_PATH=/home/maze404/esp/esp-idf -D "SERIAL_TOOL=/home/maze404/.espressif/python_env/idf5.5_py3.12_env/bin/python;;/home/maze404/esp/esp-idf/components/esptool_py/esptool/esptool.py;--chip;esp32s3" -D "SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args" -D WORKING_DIRECTORY=/home/maze404/woci-woci-os/build -P /home/maze404/esp/esp-idf/components/esptool_py/run_serial_tool.cmake
+esptool.py --chip esp32s3 -p /dev/ttyUSB0 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 16MB 0x0 bootloader/bootloader.bin 0x10000 woci-woci-os.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.14.0
+Serial port /dev/ttyUSB0
+Connecting....
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+MAC: 68:ee:8f:5c:c4:d4
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00005fff...
+Flash will be erased from 0x00010000 to 0x001b8fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 21056 bytes to 13388...
+Writing at 0x00000000... (100 %)
+Wrote 21056 bytes (13388 compressed) at 0x00000000 in 0.6 seconds (effective 278.0 kbit/s)...
+Hash of data verified.
+Compressed 1739568 bytes to 1108231...
+Writing at 0x00010000... (1 %)
+Writing at 0x0001bda4... (2 %)
+Writing at 0x000296b5... (4 %)
+Writing at 0x00032d94... (5 %)
+Writing at 0x0003ae40... (7 %)
+Writing at 0x000450b1... (8 %)
+Writing at 0x000569a3... (10 %)
+Writing at 0x0005fb77... (11 %)
+Writing at 0x00064990... (13 %)
+Writing at 0x00069bb7... (14 %)
+Writing at 0x00070b09... (16 %)
+Writing at 0x0007a4c8... (17 %)
+Writing at 0x00083837... (19 %)
+Writing at 0x00089216... (20 %)
+Writing at 0x0008ea15... (22 %)
+Writing at 0x0009410b... (23 %)
+Writing at 0x00099847... (25 %)
+Writing at 0x0009ef22... (26 %)
+Writing at 0x000a4aae... (27 %)
+Writing at 0x000aa36f... (29 %)
+Writing at 0x000afde7... (30 %)
+Writing at 0x000b55f0... (32 %)
+Writing at 0x000bad38... (33 %)
+Writing at 0x000c0092... (35 %)
+Writing at 0x000c53f8... (36 %)
+Writing at 0x000ca804... (38 %)
+Writing at 0x000d0a43... (39 %)
+Writing at 0x000d5c37... (41 %)
+Writing at 0x000dae64... (42 %)
+Writing at 0x000e08f4... (44 %)
+Writing at 0x000e63f6... (45 %)
+Writing at 0x000eb844... (47 %)
+Writing at 0x000f181d... (48 %)
+Writing at 0x000f6c06... (50 %)
+Writing at 0x000fbd24... (51 %)
+Writing at 0x00101537... (52 %)
+Writing at 0x001065fc... (54 %)
+Writing at 0x0010b890... (55 %)
+Writing at 0x00111211... (57 %)
+Writing at 0x00116aeb... (58 %)
+Writing at 0x0011bbf2... (60 %)
+Writing at 0x0012123e... (61 %)
+Writing at 0x001267b6... (63 %)
+Writing at 0x0012bce4... (64 %)
+Writing at 0x00130f67... (66 %)
+Writing at 0x0013614c... (67 %)
+Writing at 0x0013b4a4... (69 %)
+Writing at 0x00140d6f... (70 %)
+Writing at 0x001462b4... (72 %)
+Writing at 0x0014b74c... (73 %)
+Writing at 0x00150d4b... (75 %)
+Writing at 0x001569c4... (76 %)
+Writing at 0x0015c468... (77 %)
+Writing at 0x001614d2... (79 %)
+Writing at 0x001665d4... (80 %)
+Writing at 0x0016be54... (82 %)
+Writing at 0x0017162f... (83 %)
+Writing at 0x00176ed1... (85 %)
+Writing at 0x0017cffd... (86 %)
+Writing at 0x00186ca9... (88 %)
+Writing at 0x0018d9df... (89 %)
+Writing at 0x00193308... (91 %)
+Writing at 0x00198f4c... (92 %)
+Writing at 0x0019e644... (94 %)
+Writing at 0x001a3ab6... (95 %)
+Writing at 0x001a9abd... (97 %)
+Writing at 0x001afda0... (98 %)
+Writing at 0x001b4d45... (100 %)
+Wrote 1739568 bytes (1108231 compressed) at 0x00010000 in 25.1 seconds (effective 554.0 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 119...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (119 compressed) at 0x00008000 in 0.1 seconds (effective 426.7 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
