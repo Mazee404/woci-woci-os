@@ -1,6 +1,7 @@
 # WOCI/WOCI OS
 
 WOCI/WOCI OS is a firmware for an ESP32-S3 watch-style device using ESP-IDF and LVGL.
+WOCI/WOCI is a privacy-first OS for the ESP32-S3 Elecrow CrowPanel 2.01-inch watch display.
 
 ## Hardware
 
