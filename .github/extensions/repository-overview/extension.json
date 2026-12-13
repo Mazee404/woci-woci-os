@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "repository-overview",
+      "displayName": "Repository Overview",
+      "description": "Overview of the ESP-IDF repository, current branch, and working tree.",
+      "actions": [
+        {
+          "name": "refresh",
+          "description": "Refresh the repository branch and working-tree status."
+        }
+      ]
+    }
+  ]
+}

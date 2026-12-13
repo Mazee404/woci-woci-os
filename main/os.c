@@ -114,9 +114,37 @@ void os_idle_check(void)
     }
 }
 
+static void splash_finished(lv_timer_t *timer)
+{
+    (void)timer;
+    os_open(&app_home);
+}
+
 void os_start(void)
 {
     ui_init();
-    app_home.enter();
+
+    lv_obj_t *splash = lv_obj_create(NULL);
+    lv_obj_remove_style_all(splash);
+    lv_obj_set_size(splash, WOCI_LCD_H_RES, WOCI_LCD_V_RES);
+    lv_obj_set_style_bg_color(splash, ui_col(UI_BG), 0);
+    lv_obj_set_style_bg_opa(splash, LV_OPA_COVER, 0);
+    lv_obj_clear_flag(splash, LV_OBJ_FLAG_SCROLLABLE);
+
+    lv_obj_t *title = lv_label_create(splash);
+    lv_label_set_text(title, "WOCI");
+    lv_obj_set_style_text_color(title, ui_col(UI_ACCENT), 0);
+    lv_obj_set_style_text_font(title, &lv_font_montserrat_48, 0);
+    lv_obj_align(title, LV_ALIGN_CENTER, 0, -18);
+
+    lv_obj_t *subtitle = lv_label_create(splash);
+    lv_label_set_text(subtitle, "WOCI OS 1.0");
+    lv_obj_set_style_text_color(subtitle, ui_col(UI_TEXT), 0);
+    lv_obj_set_style_text_font(subtitle, &lv_font_montserrat_14, 0);
+    lv_obj_align(subtitle, LV_ALIGN_CENTER, 0, 32);
+
+    os_show(splash);
+    lv_timer_t *timer = lv_timer_create(splash_finished, 900, NULL);
+    lv_timer_set_repeat_count(timer, 1);
     s_last_activity = esp_timer_get_time();
 }
